@@ -1,0 +1,232 @@
+/* Header */
+.topbar{
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar.scrolled{
+  box-shadow: 0 10px 22px rgba(2,6,23,.06);
+}
+.topbarInner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding: 14px 0;
+}
+.logo{
+  font-weight: 900;
+  letter-spacing: .2px;
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+.navWrap{ display:flex; }
+.nav{
+  display:flex;
+  gap:18px;
+  align-items:center;
+  font-weight: 800;
+}
+.nav a{ color: var(--muted); }
+.nav a:hover{ color: var(--text); }
+
+.rightArea{ display:flex; align-items:center; gap:12px; }
+.burger{
+  display:none;
+  border:1px solid var(--border);
+  background:white;
+  border-radius:10px;
+  padding:8px 10px;
+  cursor:pointer;
+}
+
+@media (max-width: 820px){
+  .burger{ display:inline-flex; }
+  .navWrap{
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: 62px;
+    background: white;
+    border-bottom: 1px solid var(--border);
+    transform: translateY(-140%);
+    transition: transform .18s ease;
+    padding: 14px 0;
+  }
+  .navWrap.open{ transform: translateY(0); }
+  .nav{ justify-content:center; flex-wrap:wrap; }
+}
+
+/* Hero */
+.hero{
+  padding: 86px 0 54px;
+  background: linear-gradient(180deg, rgba(14,165,233,.10), transparent 55%);
+}
+.heroGrid{
+  display:grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 22px;
+  align-items:center;
+}
+.heroText h1{
+  margin: 14px 0 10px;
+  font-size: clamp(36px, 5vw, 58px);
+  line-height: 1.05;
+}
+.heroText p{ color: var(--muted); font-size: 18px; max-width: 52ch; }
+.heroBtns{ display:flex; gap:12px; margin-top: 16px; flex-wrap:wrap; }
+.heroStats{
+  margin-top: 18px;
+  display:grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.statCard{ text-align:center; padding: 14px; }
+.statValue{ font-size: 26px; font-weight: 900; }
+.statLabel{ color: var(--muted); font-weight: 800; }
+
+@media (max-width: 900px){
+  .heroGrid{ grid-template-columns: 1fr; }
+  .heroStats{ grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Tabs + Class content */
+.tabs{
+  display:flex;
+  justify-content:center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 0 0 18px;
+}
+.classContent{
+  display:grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 18px;
+  align-items: start;
+}
+.schedule{ margin: 10px 0 0; padding-left: 18px; color: var(--muted); }
+.schedule li{ margin: 6px 0; }
+
+@media (max-width: 900px){
+  .classContent{ grid-template-columns: 1fr; }
+}
+
+/* BMI */
+.bmiGrid{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  align-items:start;
+}
+.bmiForm label{ display:block; font-weight: 800; margin-bottom: 10px; }
+.bmiForm input, .formGrid input, textarea{
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  font-size: 16px;
+}
+.formGrid{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+textarea{ resize: vertical; margin-top: 10px; }
+.bmiResult .bmiValue{ font-size: 40px; font-weight: 900; margin-top: 8px; }
+.bmiBarWrap{ margin-top: 18px; position: relative; }
+.bmiBar{
+  display:flex;
+  justify-content:space-between;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: white;
+  font-weight: 900;
+  color: var(--muted);
+}
+.bmiArrow{
+  position:absolute;
+  top: -10px;
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-bottom: 14px solid var(--brand2);
+  transform: translateX(-50%);
+}
+
+@media (max-width: 900px){
+  .bmiGrid{ grid-template-columns: 1fr; }
+  .formGrid{ grid-template-columns: 1fr; }
+}
+
+/* Trainers */
+.trainerGrid{ grid-template-columns: repeat(3, 1fr); }
+.trainerImg{ border-radius: 14px; aspect-ratio: 1/1; object-fit: cover; }
+.trainerInfo{ margin-top: 12px; }
+.trainerName{ font-weight: 900; font-size: 18px; }
+.trainerRole{ color: var(--muted); font-weight: 800; }
+
+@media (max-width: 900px){
+  .trainerGrid{ grid-template-columns: 1fr; }
+}
+
+/* Products */
+.productGrid{ grid-template-columns: repeat(4, 1fr); }
+.productImg{ border-radius: 14px; aspect-ratio: 4/3; object-fit: cover; }
+@media (max-width: 1100px){
+  .productGrid{ grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px){
+  .productGrid{ grid-template-columns: 1fr; }
+}
+
+/* Reviews */
+.reviewGrid{ grid-template-columns: repeat(2, 1fr); }
+.reviewTop{ display:flex; gap:12px; align-items:center; }
+.reviewImg{ width:54px; height:54px; border-radius:999px; object-fit:cover; }
+.reviewName{ font-weight: 900; }
+.reviewRole{ color: var(--muted); font-weight: 800; font-size: 13px; }
+@media (max-width: 900px){
+  .reviewGrid{ grid-template-columns: 1fr; }
+}
+
+/* Contact */
+.contactGrid{ grid-template-columns: 1fr 1.2fr; }
+.contactRow{ display:grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+@media (max-width: 900px){
+  .contactGrid{ grid-template-columns: 1fr; }
+  .contactRow{ grid-template-columns: 1fr; }
+}
+
+/* Footer */
+.footer{
+  background: #0b1220;
+  color: #e2e8f0;
+  padding: 56px 0 24px;
+}
+.footerGrid{
+  display:grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 18px;
+}
+.footerBrand p{ color: rgba(226,232,240,.85); }
+.footer h4{ margin: 0 0 10px; }
+.footer ul{ list-style:none; padding:0; margin:0; }
+.footer li{ margin: 8px 0; }
+.footer a{ color: rgba(226,232,240,.9); }
+.footer a:hover{ color: white; }
+.footerBottom{
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(226,232,240,.15);
+  color: rgba(226,232,240,.75);
+  text-align:center;
+}
+@media (max-width: 900px){
+  .footerGrid{ grid-template-columns: 1fr; }
+}
